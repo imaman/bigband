@@ -39,6 +39,8 @@ module.exports = {
         '@typescript-eslint/no-this-alias': 'off',
         // '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
         '@typescript-eslint/no-unused-vars': 'off',
+        // Part of the v8 `recommended` preset; this code base uses `cond || fail()` as a statement.
+        '@typescript-eslint/no-unused-expressions': 'off',
         'jest/require-top-level-describe': [
           'error',
           {

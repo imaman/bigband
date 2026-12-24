@@ -5,7 +5,7 @@ set -e
 yarn test
 
 REPORT_FILE=$(mktemp)
-npx monocrate@0.17.0 publish modules/septima-lang --bump=patch --report=$REPORT_FILE
+npx monodrop@0.19.0 publish modules/septima-lang --bump=patch --report=$REPORT_FILE
 
 NEXT_VERSION=$(node -p "fs.readFileSync(\"$REPORT_FILE\").toString().trim()")
 

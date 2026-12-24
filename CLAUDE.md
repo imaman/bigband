@@ -98,7 +98,7 @@ lint, and test conventions, with a few deliberate differences:
 Linting runs automatically via a pre-commit hook. Do NOT run `yarn lint` or `yarn lint:fix` after each change. Lint-level fixes (unused imports, import sorting, etc.) can be safely deferred until commit time — the hook will catch them and `yarn lint:fix` can be used to auto-fix before retrying the commit.
 
 There are two ESLint configs. The pre-commit hook uses `.eslintrc.js` (fast, no type information). `yarn lint` uses
-`.eslintrc.typed.js` on top of it: it adds type-aware rules, currently `deprecation/deprecation`, which resolve each
+`.eslintrc.typed.js` on top of it: it adds type-aware rules, currently `@typescript-eslint/no-deprecated`, which resolve each
 `.ts`/`.mts` file against the module's build-raptor-generated `tsconfig.json`. build-raptor writes those files while
 planning a build, so they exist after any `yarn build`/`yarn test`; on a fresh clone run one of those before a manual
 `yarn lint`. On CI, `yarn lint` runs as the `lint-the-repo` build task of `modules/repo-craft` (label `build-ci`),

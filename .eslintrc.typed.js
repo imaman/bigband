@@ -5,7 +5,7 @@
 // rules below run only here.
 module.exports = {
   extends: ['./.eslintrc.js'],
-  plugins: ['deprecation'],
+  plugins: ['@typescript-eslint'],
   overrides: [
     {
       files: ['*.ts', '*.mts', '*.tsx'],
@@ -20,7 +20,7 @@ module.exports = {
       rules: {
         // Node removes an API only after it has been runtime-deprecated (and marked @deprecated in @types/node) for
         // at least one major, so this rule catches "compiles against @types/node@22 but gone at runtime on 24".
-        'deprecation/deprecation': 'error',
+        '@typescript-eslint/no-deprecated': 'error',
       },
     },
     {
@@ -31,7 +31,7 @@ module.exports = {
         project: null,
       },
       rules: {
-        'deprecation/deprecation': 'off',
+        '@typescript-eslint/no-deprecated': 'off',
       },
     },
     {
