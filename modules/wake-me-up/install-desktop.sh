@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-ELECTRON_BIN=$(node -e "console.log(require('electron'))")
+ELECTRON_BIN=$(node -e "console.log(require('electron'))" | tail -n 1)
 MAIN_JS="$(pwd)/dist/src/main.js"
 
 if [ ! -f "$ELECTRON_BIN" ]; then
